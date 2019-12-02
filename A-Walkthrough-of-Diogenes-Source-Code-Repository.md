@@ -100,3 +100,32 @@ _/src/driverapi/launcher/TimeFirstUse.cpp_ - Collects the time between the first
 
 _/src/driverapi/launcher/TimerInstrimentation.cpp_ - Inserts timers into the program. 
 
+_/src/driverapi/plugins_ - Contains instrumentation plugins that are injected directly into the profiled process address space. We favor first party (in profiled process) collection due to higher performance and limited need to pause the process after launch. 
+
+_/src/driverapi/plugins/DriverAPITrace_ - Simple tracing mechanism for the driver API of cuda. This is used primarily for debug purposes.
+
+_/src/driverapi/plugins/common_ - Common files (primarily first party stackwalker stack tracing) used by more than one plugin.
+
+_/src/driverapi/plugins/cupti_ - No longer used plugin to pull CUPTI data. We dropped this functionality after we discovered that synchronizations are not reported correctly by CUPTI. 
+
+_/src/driverapi/plugins/datasynctimer_ - Collects timing information on data transfer operations 
+
+_/src/driverapi/plugins/datatransfer_ - Performs hash checking of data transfers to determine if they are duplicates. This function compares a hash of the data being transfered to past transfers. In addition, we also check if the destination contains the data we are transfering. 
+
+_/src/driverapi/plugins/echo_ - Simple echo test for Diogenes (used for debugging)
+
+_/src/driverapi/plugins/memmanager_ - Not used, future work.
+				
+_/src/driverapi/plugins/memrecorder_ - Not used, future work.
+
+_/src/driverapi/plugins/stacktrace_ - General stack tracing plugin to collect stack tracing information.
+
+_/src/driverapi/plugins/synchtool_ - Synchronization load/store analysis plugin.
+		
+_/src/driverapi/plugins/timecall_ - Generic time call plugin (times any call that is wrapped by it)
+
+_/src/driverapi/plugins/timetofirstuse_ - Synchronization time to first use of data plugin.
+
+_/src/driverapi/plugins/transfer_timeline_ - Generates a timeline of data transfers, including whether or not the transfer is a duplicate and what prior transfer contained the duplicate.
+
+
